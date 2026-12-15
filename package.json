@@ -1,0 +1,46 @@
+{
+  "name": "ugnas-cli",
+  "version": "0.1.0",
+  "description": "TypeScript CLI for controlling UGREEN NAS (UGOS Pro) — scheduled power, power control, status monitoring, storage, and hardware settings",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Stxr/ugnas-cli.git"
+  },
+  "keywords": [
+    "ugreen",
+    "nas",
+    "ugos",
+    "ugos-pro",
+    "cli",
+    "wake-on-lan",
+    "power-schedule"
+  ],
+  "type": "module",
+  "bin": {
+    "ugnas": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx src/cli.ts",
+    "test": "tsx --test test/*.test.ts",
+    "start": "node dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "commander": "^13.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
