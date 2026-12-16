@@ -53,6 +53,13 @@ ugnas status --json
 - `ugnas power off [--yes]` — 立即关机
 - `ugnas power wake [--mac aa:bb:cc:dd:ee:ff] [--broadcast 255.255.255.255]` — 发送 WOL 魔术包远程开机
 
+### 文件管理与高速 HTTP 传输
+- `ugnas fs shares` — 列出所有共享文件夹
+- `ugnas fs ls [remotePath] [--all]` — 列出目录内容
+- `ugnas fs upload <localPath> <remoteDir> [--name ...] [--mode cover|skip|save] [--resume]` — 高速 HTTP 流式上传（支持进度条与断点续传）
+- `ugnas fs download <remotePath> [localDest]` — 高速 HTTP 流式下载（文件或目录）
+- `ugnas fs mkdir <remotePath>` / `rename <path> <newName>` / `mv <src> <dstDir>` / `cp <src> <dstDir>` / `rm <paths...> [--forever]` / `df <remotePath>`
+
 ### 硬件控制
 - `ugnas fan [status] | set mute|auto|full` — 风扇模式
 - `ugnas cpu [status] | set performance|balance|save` — CPU 功耗模式

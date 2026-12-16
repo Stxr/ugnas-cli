@@ -61,7 +61,7 @@ function resolveHostIpv4First(hostname: string): Promise<{ address: string; fami
  * Custom IPv4-first DNS lookup with in-flight deduplication and 60s caching
  * so macOS `.local` mDNS hostnames resolve fast and never stall under concurrent requests.
  */
-function lookupIpv4First(
+export function lookupIpv4First(
   hostname: string,
   options: dns.LookupOptions,
   callback: (err: NodeJS.ErrnoException | null, address: string | dns.LookupAddress[], family?: number) => void,

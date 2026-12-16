@@ -1,6 +1,6 @@
 {
   "name": "ugnas-cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TypeScript CLI for controlling UGREEN NAS (UGOS Pro) — scheduled power, power control, status monitoring, storage, and hardware settings",
   "license": "MIT",
   "repository": {

@@ -367,3 +367,60 @@ export interface UpsConfigData {
     auto_shutdown_time: number;
   };
 }
+
+export type DuplicateActionType = 0 | 1 | 3; // 0=skip, 1=cover, 3=save
+
+export interface FileShareItem {
+  id: number;
+  path: string;
+  name: string;
+  filesystem: string;
+  owner: string;
+  ctime: number;
+  mtime: number;
+  permission_mask: number;
+  is_mount: boolean;
+}
+
+export interface FileEntryItem {
+  path: string;
+  name: string;
+  size: number;
+  takes_space?: number;
+  ext?: string;
+  file_type: number; // 1 = directory, 0 = file
+  ctime: number;
+  mtime: number;
+  atime?: number;
+  owner?: string;
+  owner_name?: string;
+  permission_mask?: number;
+  intranet_share_id?: number;
+}
+
+export interface DirFileListV2Data {
+  right_files: {
+    status: number;
+    total: number;
+    top_path: string;
+    files: FileEntryItem[] | null;
+  };
+  status: number;
+}
+
+export interface TransferProgress {
+  transferred: number;
+  total: number;
+  bytesPerSec: number;
+  elapsedMs: number;
+}
+
+export interface TransferResult {
+  localPath: string;
+  remotePath: string;
+  bytes: number;
+  elapsedMs: number;
+  bytesPerSec: number;
+  resumedFrom?: number;
+}
+
